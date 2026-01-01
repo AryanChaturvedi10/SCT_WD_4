@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Dark To-Do</title>
+    <link rel="stylesheet" href="todolist.css">
+</head>
+<body>
+    <div class="animated-bg">
+        <div class="shape shape1"></div>
+        <div class="shape shape2"></div>
+        <div class="shape shape3"></div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>✨ Task Master</h1>
+            <p>Focus on what matters most</p>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-value" id="totalTasks">0</div>
+                <div class="stat-label">Total</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="completedTasks">0</div>
+                <div class="stat-label">Completed</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="pendingTasks">0</div>
+                <div class="stat-label">Pending</div>
+            </div>
+        </div>
+
+        <div class="main-card">
+            <div class="input-section">
+                <div class="input-row">
+                    <input type="text" id="taskInput" placeholder="Add a new task..." />
+                </div>
+                <div class="datetime-priority-row">
+                    <input type="datetime-local" id="taskDateTime" />
+                    <select id="taskPriority">
+                        <option value="low">Low Priority</option>
+                        <option value="medium" selected>Medium Priority</option>
+                        <option value="high">High Priority</option>
+                    </select>
+                    <button class="add-btn" onclick="addTask()">Add Task</button>
+                </div>
+            </div>
+
+            <div class="filter-tabs">
+                <button class="filter-tab active" onclick="filterTasks('all')">All</button>
+                <button class="filter-tab" onclick="filterTasks('active')">Active</button>
+                <button class="filter-tab" onclick="filterTasks('completed')">Completed</button>
+                <button class="filter-tab" onclick="filterTasks('high')">High Priority</button>
+            </div>
+
+            <div class="tasks-list" id="tasksList"></div>
+        </div>
+    </div>
+
+    <script src="todolist.js"></script>
+</body>
+</html>
